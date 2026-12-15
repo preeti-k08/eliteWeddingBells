@@ -253,7 +253,7 @@ body .matrimonial-hero h1 em { color: #fff !important; }
 .dash-main .text-2xl { font-size: 28px; }
 .dash-main button, .dash-main a[class*="inline-flex"] { font-size: 16px; }
 @media (max-width: 900px) {
-  .dash-wrap { grid-template-columns: 1fr; }
+  .dash-wrap { grid-template-columns: minmax(0, 1fr); }
   .dash-aside { position: static; min-height: 0; padding: 12px; border-right: 0; border-bottom: 1px solid var(--border); overflow-x: auto; }
   .dash-aside .dashboard-sidebar { flex-direction: row; }
   .dash-link { white-space: nowrap; font-size: 16px; }
@@ -290,7 +290,7 @@ body .matrimonial-hero h1 em { color: #fff !important; }
 .wiz-main section { border-color: rgba(79, 47, 115, 0.18); }
 .wiz-main button, .wiz-main a[class*="inline-flex"] { font-size: 16px; }
 @media (max-width: 900px) {
-  .wiz-layout { grid-template-columns: 1fr; }
+  .wiz-layout { grid-template-columns: minmax(0, 1fr); }
   .wiz-aside { position: static; min-height: 0; padding: 16px; }
   .wiz-steps { display: flex; overflow-x: auto; gap: 6px; }
   .wiz-step { white-space: nowrap; font-size: 15px; padding: 10px 12px; }

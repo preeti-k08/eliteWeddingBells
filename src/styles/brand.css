@@ -285,7 +285,7 @@ body .step-number { color: var(--gold-dark); font-weight: 700; }
 .set-delete { color: #B3261E !important; border-color: #E8B4AE !important; }
 .set-note { margin: 14px 0 0; font-size: 13.5px !important; color: var(--muted-foreground); }
 .set-card .space-y-6 > * { margin: 0; }
-@media (max-width: 1100px) { .set-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .set-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Register: 2-step compact card */
 .reg-bar { height: 5px; background: #EBDDF5; border-radius: 4px; margin: 6px 0 14px; overflow: hidden; }
@@ -677,3 +677,5 @@ body .step-number { color: var(--gold-dark); font-weight: 700; }
 @media (max-width: 900px) { .biz-left { border-radius: 0 !important; padding-right: 24px !important; } .biz-right .contact-lines a { font-size: 20px !important; } }
 .newsletter.cta-band { background-image: radial-gradient(90% 120% at 50% 0%, rgba(150, 80, 205, .5), transparent 65%), linear-gradient(135deg, #4B1470 0%, #34095A 55%, #240540 100%) !important; }
 .cta-band .contact-lines a, .cta-band .contact-lines span { color: #fff !important; } .cta-band .contact-lines svg { color: var(--gold-light) !important; }
+@media (max-width: 520px) { .set-actions { grid-auto-flow: row; } .set-actions > * { width: 100%; } }
+@media (max-width: 900px) { .dash-wrap { align-content: start; grid-template-rows: auto 1fr; } .dash-aside { align-self: start !important; } }

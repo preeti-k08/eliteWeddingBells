@@ -83,7 +83,7 @@ export default function ProfileWizard() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button variant="outline" size="lg" disabled={step === 0} onClick={back}><ArrowLeft />Previous</Button>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           {!review && <Button variant="ghost" size="lg" onClick={() => setDraftNote(true)}><Save />Save draft</Button>}
           {review ? <Button size="lg" onClick={submit}>Submit profile <ArrowRight /></Button> : <Button size="lg" onClick={next}>{step === total - 1 ? 'Review profile' : 'Save & continue'}<ArrowRight /></Button>}
         </div>

@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Bookmark, BookmarkCheck, Heart, HeartHandshake, UserRound, Flag } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Heart, HeartHandshake, Flag } from 'lucide-react';
+import Avatar from '../components/ui/Avatar';
+import { profileService } from '../services/profileService';
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import Notice from '../components/ui/Notice';
@@ -20,12 +22,13 @@ export default function ProfileDetails() {
   const [shortlisted, setShortlisted] = useState(false);
   const [interest, setInterest] = useState(false);
   const [needLogin, setNeedLogin] = useState(false);
-  const p = {};
+  const [p, setP] = useState({});
+  useEffect(() => { profileService.getById(id).then((r) => setP(r || {})).catch(() => setP({})); }, [id]);
 
   const guard = (fn) => () => (locked ? setNeedLogin(true) : fn());
 
   const sections = [
-    { title: 'Basic information', open: true, rows: [['Age', p.age], ['Height', p.height], ['Marital status', p.maritalStatus], ['Mother tongue', p.motherTongue]] },
+    { title: 'Basic information', open: true, rows: [['Age', p.age], ['Height', p.height], ['Marital status', p.maritalStatus], ['Mother tongue', p.motherTongue], ['Religion', p.religion], ['Community', p.community], ['Diet', p.diet]] },
     { title: 'Location', open: true, rows: [['Country', p.country], ['State / region', p.state], ['City', p.city]] },
     { title: 'Education & career', rows: [['Education', p.education], ['Institution', p.institution], ['Profession', p.profession], ['Employer', p.employer], ['Annual income', p.income]] },
     { title: 'Family details', rows: [['Family type', p.familyType], ['Father', p.father], ['Mother', p.mother], ['Siblings', p.siblings]] },
@@ -34,13 +37,13 @@ export default function ProfileDetails() {
 
   return (
     <div className="section page-shell">
-      <Notice className="mb-8">This is the profile layout for profile <span className="font-medium">#{id}</span>. It is empty because no real profile data is connected yet.</Notice>
+      {!p.displayName && <Notice className="mb-8">This is the profile layout for profile <span className="font-medium">#{id}</span>. It is empty because no real profile data is connected yet.</Notice>}
       <div className="grid gap-10 lg:grid-cols-[320px_1fr]">
         <aside className="space-y-4 lg:sticky lg:top-6 lg:self-start">
           <div className="border border-border bg-white">
-            <div className="flex aspect-[4/5] items-center justify-center bg-secondary"><UserRound size={64} strokeWidth={1} className="text-primary" /></div>
+            <div className="avatar-tile avatar-tile-lg"><Avatar name={p.displayName} size={200} /></div>
             <div className="space-y-3 p-5">
-              <h1 className="text-4xl">{p.displayName || 'Member name'}</h1>
+              <h1 className="text-4xl">{p.displayName || 'Member name'}{p.age && <span className="font-sans text-xl font-normal text-muted-foreground">, {p.age}</span>}</h1>
               <p className="text-xs text-muted-foreground">Profile created by: {p.createdBy || '—'}</p>
               <Button className="w-full" size="lg" variant={interest ? 'outline' : 'primary'} onClick={guard(() => setInterest((v) => !v))}>{interest ? <><HeartHandshake />Interest sent (preview)</> : <><Heart />Express interest</>}</Button>
               <Button className="w-full" size="lg" variant="outline" onClick={guard(() => setShortlisted((v) => !v))}>{shortlisted ? <><BookmarkCheck />Shortlisted (preview)</> : <><Bookmark />Shortlist</>}</Button>

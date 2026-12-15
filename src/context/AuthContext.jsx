@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, useState } from 'react';
 import { ENABLE_PREVIEW_SWITCH } from '../constants/config';
+import { DEMO_ACCOUNT } from '../data/demoData';
 
 /**
  * Phase 1 placeholder — there is no real authentication.
@@ -13,7 +14,7 @@ export function AuthProvider({ children }) {
   const [preview, setPreview] = useState(() => ENABLE_PREVIEW_SWITCH && localStorage.getItem(KEY) === '1');
   const setPreviewMember = (on) => { setPreview(on); localStorage.setItem(KEY, on ? '1' : '0'); };
   const value = useMemo(() => ({
-    user: preview ? { preview: true } : null,
+    user: preview ? DEMO_ACCOUNT : null,
     isAuthenticated: preview,
     previewMember: preview,
     setPreviewMember,

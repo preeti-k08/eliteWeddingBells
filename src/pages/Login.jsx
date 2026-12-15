@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { Heart } from 'lucide-react';
 import { Input, PasswordInput, Checkbox } from '../components/ui/FormControls';
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
-import AbstractPanel from '../components/ui/AbstractPanel';
 import Notice, { BACKEND_NOTICE } from '../components/ui/Notice';
 import { useForm, rules } from '../hooks/useForm';
 import { ROUTES } from '../constants/routes';
@@ -26,7 +24,7 @@ export default function Login() {
 
   return (
     <div className="auth-layout">
-      <AbstractPanel icon={Heart} className="auth-photo" />
+      <div className="auth-photo auth-bg" aria-hidden="true" />
       <div className="auth-form">
         <span className="eyebrow text-primary">WELCOME BACK</span>
         <h1>Log in to continue.</h1>

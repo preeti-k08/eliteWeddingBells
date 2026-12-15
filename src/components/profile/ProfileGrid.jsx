@@ -4,5 +4,5 @@ import EmptyState from '../ui/EmptyState';
 
 export default function ProfileGrid({ profiles = [], emptyTitle = 'No profiles available yet', emptyDescription, action, icon = Users, onRemove }) {
   if (!profiles.length) return <EmptyState icon={icon} title={emptyTitle} description={emptyDescription} action={action} />;
-  return <div className="venue-grid">{profiles.map((p) => <ProfileCard key={p.id} profile={p} onRemove={onRemove} />)}</div>;
+  return <div className="pcard-grid">{profiles.map((p) => <ProfileCard key={p.id} profile={p} onRemove={onRemove} />)}</div>;
 }

@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../../constants/routes';
+import BrandMark from './BrandMark';
 
-/** Wordmark copied from the reference site. */
-export default function Logo() {
+export default function Logo({ compact = false }) {
   return (
-    <Link to={ROUTES.home} className="wordmark" aria-label="eliteWeddingbells home">
-      <em>elite</em>Weddingbells
+    <Link to={ROUTES.home} className={`brand-logo${compact ? ' brand-logo-compact' : ''}`} aria-label="Elite Wedding Bells home">
+      <BrandMark size={compact ? 40 : 52} />
+      <span className="brand-text"><span>Elite</span><span>Wedding Bells<sup>™</sup></span></span>
     </Link>
   );
 }

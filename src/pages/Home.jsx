@@ -5,6 +5,10 @@ import SectionHeading from '../components/ui/SectionHeading';
 import Accordion from '../components/ui/Accordion';
 import { FAQS } from '../data/faqs';
 import { ROUTES } from '../constants/routes';
+import BizCard from '../components/ui/BizCard';
+import BrandMark from '../components/ui/BrandMark';
+import ContactLines from '../components/ui/ContactLines';
+import { BRAND } from '../constants/brand';
 
 const HOW = [
   { icon: UserPlus, title: 'Create a profile', text: 'Register for yourself or on behalf of a family member and describe the person getting married.' },
@@ -27,9 +31,12 @@ export default function Home() {
         <img src="/media/hero.jpg" className="hero-blur" alt="" aria-hidden="true" />
         <img src="/media/hero.jpg" className="hero-photo" alt="A couple walking together in a flowering garden" decoding="async" />
         <div className="hero-content matrimonial-hero-copy reveal">
-          <span className="eyebrow !text-accent-300">NAMASTE · A MATRIMONIAL MATCHMAKING PLATFORM</span>
-          <h1>Elite Wedding Bells<br /><em>Find your person.</em><br />Begin your forever.</h1>
-          <p className="hero-desc">A thoughtful place for individuals and families to create matrimonial profiles, discover suitable matches and take the first step towards a lasting partnership.</p>
+          <BrandMark size={84} className="hero-mark" />
+          <p className="hero-descriptor">{BRAND.descriptor}</p>
+          <h1>Elite Wedding Bells<sup>™</sup></h1>
+          <p className="hero-tagline">{BRAND.tagline}</p>
+          <p className="hero-regions">{BRAND.regions.map((r, i) => <span key={r}>{r}{i < BRAND.regions.length - 1 && <b>◆</b>}</span>)}</p>
+          <p className="hero-desc">A trusted place for individuals and families to create matrimonial profiles, discover suitable matches and take the first step towards a lasting partnership.</p>
           <div className="hero-actions">
             <Button to={ROUTES.createProfile} size="lg">Create Profile <ArrowRight /></Button>
             <Button to={ROUTES.register} variant="light" size="lg">Register</Button>
@@ -39,16 +46,12 @@ export default function Home() {
         <a href="#how-it-works" className="hero-bottom" aria-label="Scroll to how it works"><ArrowDown /></a>
       </section>
 
-      <section className="trust-band">
-        <div className="page-shell trust-inner">
-          <span className="trust-item"><Heart />For marriage-minded adults</span>
-          <span className="trust-item"><ShieldCheck />You control your profile visibility</span>
-          <span className="trust-item"><SlidersHorizontal />Your preferences, your possibilities</span>
-        </div>
+      <section className="biz-section">
+        <div className="page-shell"><BizCard /></div>
       </section>
 
       <section className="section page-shell" id="how-it-works">
-        <SectionHeading eyebrow="HOW IT WORKS" title="Simple, respectful," italic="and private." description="Four steps from creating a profile to making a connection." />
+        <SectionHeading eyebrow="HOW IT WORKS" title="Elegant, respectful," italic="and private." description="Four steps from creating a profile to making a connection." />
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {HOW.map((s, i) => (
             <div key={s.title} className="text-center">
@@ -102,12 +105,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="newsletter">
+      <section className="newsletter cta-band">
         <div className="page-shell">
-          <MessagesSquare className="mx-auto mb-4 text-primary" strokeWidth={1.2} size={30} />
-          <h2>Have a question before you begin?</h2>
-          <p>We are happy to help you get started.</p>
-          <Button to={ROUTES.contact} size="lg"><Mail />Contact us</Button>
+          <BrandMark size={64} className="mx-auto" />
+          <h2>{BRAND.motto.join(' ◆ ')}</h2>
+          <p>Speak to {BRAND.founder.name}, {BRAND.founder.title}, about finding the right match.</p>
+          <ContactLines className="contact-lines-row" />
+          <Button to={ROUTES.contact} size="lg" className="mt-6"><Mail />Send us a message</Button>
         </div>
       </section>
     </>

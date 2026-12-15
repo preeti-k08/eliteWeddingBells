@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { profileService } from '../../services/profileService';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import Button from '../ui/Button';
@@ -14,6 +15,9 @@ export default function ProfileEditForm() {
   const [errors, setErrors] = useState({});
   const [open, setOpen] = useState('basic');
   const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    profileService.getMine().then((m) => { if (m) { setCreator(m.creator); setProfile(m.profile); } }).catch(() => {});
+  }, []);
 
   const h = (e) => {
     const { name, type, checked, value } = e.target;

@@ -1,4 +1,5 @@
 import { Input, Select, Textarea, ChoiceCards, Checkbox } from '../ui/FormControls';
+import PhotoUpload from '../ui/PhotoUpload';
 import { rules, ageFromDob } from '../../utils/validators';
 import * as O from '../../data/options';
 
@@ -9,6 +10,7 @@ import * as O from '../../data/options';
  */
 export const INITIAL_CREATOR = { relation: '' };
 export const INITIAL_PROFILE = {
+  photo: null,
   fullName: '', gender: '', dob: '', maritalStatus: '',
   heightCm: '', motherTongue: '', diet: '', smoking: '', drinking: '', about: '',
   education: '', institution: '', profession: '', employer: '', annualIncome: '',
@@ -34,6 +36,7 @@ export const SECTIONS = [
       <div className="space-y-6">
         <ChoiceCards label="This profile is being created for" name="relation" options={O.PROFILE_FOR} value={c.relation} onChange={(_, v) => setCreator('relation', v)} error={e.relation} columns="grid-cols-2 sm:grid-cols-3" required />
         <p className="-mt-3 text-xs text-ink-muted">Your relationship to the bride or groom is stored separately from the details below, which describe the person getting married.</p>
+        <PhotoUpload value={p.photo} onChange={(file) => h({ target: { name: 'photo', type: 'file', value: file } })} />
         <div className="grid gap-4 sm:grid-cols-2">
           <Input className="sm:col-span-2" label="Full name of the bride / groom" name="fullName" value={p.fullName} onChange={h} error={e.fullName} required />
           <Select label="Gender" name="gender" options={O.GENDERS} value={p.gender} onChange={h} error={e.gender} required />
@@ -150,7 +153,7 @@ export function validateSection(section, profile, creator) {
 
 /** Labelled values for the Review screen. */
 export const REVIEW_ROWS = {
-  basic: (p, c) => [['Created by', O.PROFILE_FOR.find((x) => x.value === c.relation)?.label], ['Full name', p.fullName], ['Gender', p.gender], ['Date of birth', p.dob], ['Marital status', p.maritalStatus]],
+  basic: (p, c) => [['Created by', O.PROFILE_FOR.find((x) => x.value === c.relation)?.label], ['Profile photo', p.photo ? p.photo.name : ''], ['Full name', p.fullName], ['Gender', p.gender], ['Date of birth', p.dob], ['Marital status', p.maritalStatus]],
   personal: (p) => [['Height (cm)', p.heightCm], ['Mother tongue', p.motherTongue], ['Diet', p.diet], ['Smoking', p.smoking], ['Drinking', p.drinking], ['About', p.about]],
   career: (p) => [['Education', p.education], ['Institution', p.institution], ['Profession', p.profession], ['Employer', p.employer], ['Annual income', p.annualIncome]],
   family: (p) => [['Family type', p.familyType], ['Family values', p.familyValues], ["Father's occupation", p.fatherOccupation], ["Mother's occupation", p.motherOccupation], ['Siblings', p.siblings]],

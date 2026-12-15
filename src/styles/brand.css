@@ -1,0 +1,186 @@
+/* =====================================================================
+   BRAND THEME — taken from the client's business card:
+   lavender silk, deep royal purple, brushed gold, bold serif type.
+   Loaded last so it wins over reference.css / motion.css.
+   ===================================================================== */
+:root {
+  --primary: #5B1F86;
+  --primary-foreground: #fff;
+  --plum: #3E0E5E;
+  --plum-deep: #2A0847;
+  --secondary: #F4E8FB;
+  --accent: #EBD9F6;
+  --lavender: #E6D0F4;
+  --border: #E3CFF0;
+  --foreground: #2A1038;
+  --muted-foreground: #5F4C70;
+  --gold: #C9A24A;
+  --gold-light: #F3DC93;
+  --gold-dark: #9C7425;
+  --gold-grad: linear-gradient(135deg, #F3DC93 0%, #CFA34A 48%, #9C7425 100%);
+  --silk: linear-gradient(160deg, #FBF3FF 0%, #F0DFFA 45%, #E7D0F5 100%);
+  --royal: linear-gradient(145deg, #5B1F86 0%, #45136A 55%, #2E0B47 100%);
+}
+body { background: #FBF4FF; color: var(--foreground); }
+::selection { background: #E3C27A; color: #2A0847; }
+
+/* ---------- Headings: bold plum serif, gold italic accent ---------- */
+body h1, body h2, body h3, body h4 { color: var(--plum); font-weight: 700; }
+body h1 em, body h2 em, body h3 em { color: var(--gold-dark) !important; font-weight: 600; }
+body .eyebrow { color: var(--gold-dark); letter-spacing: .26em; font-weight: 700; }
+.bg-ivory, .section.bg-ivory { background: var(--silk) !important; }
+.page-title { background-color: #F3E4FB; background-image: linear-gradient(160deg, #FBF3FF, #EBD6F7), url('../assets/jali.svg'); background-blend-mode: normal; border-bottom: 3px solid transparent; border-image: var(--gold-grad) 1; }
+.page-title-compact h1 { color: var(--plum); }
+
+/* ---------- Buttons: gold-trimmed royal purple, gold shine ---------- */
+a[class*="inline-flex"], button[class*="inline-flex"] { letter-spacing: .01em; }
+.bg-primary, a.bg-primary, button.bg-primary { background: var(--royal) !important; border: 1px solid var(--gold); box-shadow: 0 6px 18px rgba(62, 14, 94, .28), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.bg-primary:hover { filter: brightness(1.12); }
+.glass-nav a[class*="inline-flex"], .filter-panel button[type="submit"], .photo-btn:hover { background: var(--gold-grad) !important; color: #2A0847 !important; border: 0; }
+
+/* ---------- Navbar: royal purple with gold hairline ---------- */
+.glass-nav { background: linear-gradient(180deg, rgba(74, 20, 112, .96), rgba(52, 12, 84, .94)) !important; border-bottom: 2px solid transparent !important; border-image: var(--gold-grad) 1; }
+.glass-nav.is-scrolled { background: linear-gradient(180deg, rgba(74, 20, 112, .55), rgba(52, 12, 84, .45)) !important; }
+.brand-logo { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; white-space: nowrap; }
+.brand-text { display: flex; flex-direction: column; font-family: var(--font-display); line-height: 1; }
+.brand-text span:first-child { font-size: 17px; font-style: italic; font-weight: 600; color: #E3C27A; letter-spacing: .08em; margin-bottom: 3px; }
+.brand-text span:last-child { font-size: 27px; font-weight: 700; color: #fff; letter-spacing: .01em; }
+.brand-text sup { font-size: 10px; margin-left: 2px; vertical-align: super; color: #E3C27A; }
+.glass-nav .wordmark { display: none; }
+.glass-nav .brand-logo { color: #fff; }
+.brand-logo-compact .brand-text span:last-child { font-size: 22px; }
+@media (max-width: 760px) { .brand-text span:last-child { font-size: 21px; } .brand-text span:first-child { font-size: 14px; } }
+
+/* ---------- Hero: bold brand block over the couple photo ---------- */
+.matrimonial-hero:after { background: linear-gradient(90deg, rgba(34, 6, 56, .88) 0%, rgba(52, 12, 84, .62) 42%, rgba(52, 12, 84, 0) 72%), linear-gradient(0deg, rgba(34, 6, 56, .55), transparent 38%) !important; }
+.matrimonial-hero-copy { text-shadow: 0 2px 18px rgba(20, 4, 36, .7); }
+.hero-mark { margin-bottom: 6px; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .45)); }
+.hero-descriptor { font-size: 15px !important; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #F3DC93; margin: 0 0 10px !important; max-width: none !important; }
+body .matrimonial-hero h1 { font-size: clamp(46px, 6.2vw, 84px); line-height: 1.02; color: #fff; margin: 0 0 10px; font-weight: 700; max-width: 760px; }
+body .matrimonial-hero h1:first-line { font-size: inherit; }
+.matrimonial-hero h1 sup { font-size: .28em; vertical-align: super; color: #F3DC93; margin-left: 4px; }
+.hero-tagline { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.15; color: #F3DC93; margin: 0 0 14px !important; max-width: none !important; }
+.hero-regions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 15px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #fff; margin: 0 0 18px !important; max-width: none !important; }
+.hero-regions b, .biz-motto b, .contact-regions b { color: var(--gold); font-size: .6em; margin-left: 14px; }
+.hero-regions span { display: inline-flex; align-items: center; }
+body .hero-desc { font-size: 18px; max-width: 600px; color: #F6EDFB; }
+.wa-fab { position: fixed; right: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px 13px 16px; border-radius: 999px; background: #25D366; color: #fff; font-weight: 700; font-size: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); transition: transform .2s; }
+.wa-fab:hover { transform: translateY(-3px) scale(1.03); }
+@media (max-width: 600px) { .wa-fab span { display: none; } .wa-fab { padding: 14px; } }
+
+/* ---------- Business-card band (services + founder + phones) ---------- */
+.biz-section { padding: 56px 0 8px; position: relative; background: var(--silk); }
+.biz-card { display: grid; grid-template-columns: minmax(320px, 0.9fr) 1.3fr; overflow: hidden; border: 2px solid transparent; border-radius: 6px; background: linear-gradient(#fff, #fff) padding-box, var(--gold-grad) border-box; box-shadow: 0 24px 60px rgba(62, 14, 94, .22); }
+.biz-left { position: relative; padding: 44px 40px 44px 44px; color: #fff; background: radial-gradient(120% 90% at 20% 0%, rgba(160, 90, 210, .45), transparent 60%), var(--royal); border-right: 4px solid var(--gold); border-top-right-radius: 140px; border-bottom-right-radius: 140px; }
+.biz-left ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.biz-left li { display: flex; align-items: center; gap: 20px; font-family: var(--font-display); font-size: 27px; font-weight: 600; color: #F8EFD2; }
+.biz-left li svg { flex: none; color: var(--gold); width: 38px; height: 38px; }
+.biz-right { padding: 40px 48px; background: var(--silk); display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.biz-right h3 { font-size: clamp(36px, 4vw, 54px); font-style: italic; line-height: 1.05; margin: 0; color: var(--plum); }
+.biz-title { display: flex; align-items: center; justify-content: center; gap: 16px; font-family: var(--font-display); font-style: italic; font-size: 26px; font-weight: 600; color: var(--plum-deep); margin: 6px 0 20px !important; }
+.biz-title i { display: block; width: 60px; height: 2px; background: var(--gold-grad); }
+.biz-motto { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 28px; color: var(--plum); margin: 22px 0 0 !important; padding-top: 18px; border-top: 2px solid transparent; border-image: var(--gold-grad) 1; }
+.biz-motto span { display: inline-flex; align-items: center; }
+.biz-motto b { margin: 0 16px; }
+@media (max-width: 900px) {
+  .biz-card { grid-template-columns: 1fr; }
+  .biz-left { border-radius: 0; border-right: 0; border-bottom: 4px solid var(--gold); padding: 30px 24px; }
+  .biz-left li { font-size: 22px; }
+  .biz-right { padding: 30px 20px; }
+}
+
+/* ---------- Phone lines ---------- */
+.contact-lines { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 12px; justify-items: center; }
+.contact-lines a { display: inline-flex; align-items: center; gap: 16px; font-family: var(--font-display); font-size: clamp(28px, 3vw, 38px); font-weight: 700; color: var(--plum); letter-spacing: .01em; transition: color .2s, transform .2s; }
+.contact-lines a svg { color: var(--primary); flex: none; }
+.contact-lines a:hover { color: var(--gold-dark); transform: translateX(3px); }
+.contact-lines small { font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
+.contact-lines-row { grid-auto-flow: column; justify-content: center; gap: 12px 36px; margin-top: 16px !important; }
+.contact-lines-row a { font-size: 30px; color: #fff; }
+.contact-lines-row a svg { color: var(--gold); }
+.contact-lines-row a:hover { color: #F3DC93; }
+@media (max-width: 900px) { .contact-lines-row { grid-auto-flow: row; } }
+.contact-lines-footer { justify-items: start; margin: 12px 0 0 !important; }
+.contact-lines-footer a { font-size: 24px; color: #fff; }
+.contact-lines-footer a svg { color: var(--gold); width: 20px; height: 20px; }
+.contact-lines-footer a:hover { color: #F3DC93; transform: none; }
+
+/* ---------- CTA band ---------- */
+.cta-band { background: radial-gradient(90% 120% at 50% 0%, rgba(150, 80, 205, .5), transparent 65%), var(--royal) !important; color: #fff; text-align: center; padding: 76px 0 !important; border-top: 4px solid var(--gold); background-image: none; }
+.cta-band h2 { color: #F3DC93 !important; font-style: italic; font-size: clamp(36px, 5vw, 60px) !important; margin: 10px 0 6px; }
+.cta-band p { color: #F1E3FA; font-size: 19px; }
+.cta-band a[class*="inline-flex"] { background: var(--gold-grad) !important; color: #2A0847 !important; border: 0; }
+
+/* ---------- Footer: royal purple + gold ---------- */
+.site-footer { background: radial-gradient(80% 100% at 85% 0%, rgba(150, 80, 205, .4), transparent 60%), linear-gradient(160deg, #45136A, #2A0847) !important; color: #EBD9F6; border-top: 4px solid transparent !important; border-image: var(--gold-grad) 1 !important; }
+.site-footer h4 { color: #F3DC93 !important; font-size: 24px !important; }
+.site-footer p, .site-footer a { color: #EBD9F6; }
+.site-footer .footer-links a:hover, .footer-more:hover { color: #F3DC93; }
+.footer-tagline { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 24px !important; color: #F3DC93 !important; margin: 16px 0 6px !important; line-height: 1.2 !important; }
+.footer-desc { font-size: 13px !important; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; margin: 0 !important; }
+.footer-regions { font-size: 13px !important; letter-spacing: .22em; text-transform: uppercase; color: var(--gold) !important; margin-top: 8px !important; }
+.footer-role { font-family: var(--font-display); font-style: italic; font-size: 20px !important; color: #F8EFD2 !important; margin: 2px 0 8px !important; }
+.footer-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: #F3DC93 !important; font-weight: 600; }
+.footer-bottom { border-top: 1px solid rgba(243, 220, 147, .25) !important; color: #D9C3EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-bottom span { color: #D9C3EA !important; }
+
+/* ---------- Cards, steps, panels with gold hairlines ---------- */
+.steps > div > span:first-child, .bg-secondary { background: #F1DFFA; }
+body .step-number { color: var(--gold-dark); font-weight: 700; }
+.listing-card { border: 1px solid #E3CFF0; box-shadow: 0 8px 26px rgba(62, 14, 94, .08); background: #fff; }
+.listing-card:hover { box-shadow: 0 18px 40px rgba(62, 14, 94, .18); border-color: var(--gold); }
+.border.border-border.bg-white, section.border.bg-white { border-color: #E3CFF0; }
+.contact-card { padding: 36px 30px; text-align: center; background: var(--silk); border: 2px solid transparent; border-radius: 6px; background: linear-gradient(#F6EAFC, #F6EAFC) padding-box, var(--gold-grad) border-box; box-shadow: 0 18px 44px rgba(62, 14, 94, .16); }
+.contact-card h2 { font-style: italic; font-size: 44px !important; margin: 0 !important; }
+.contact-card .contact-lines a { font-size: 28px; }
+.contact-regions { margin: 18px 0 0 !important; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: 14px !important; color: var(--plum); }
+
+/* ---------- Side panels (wizard, filters, auth bg, dashboard) re-tinted to the royal purple ---------- */
+.wiz-aside, .browse-aside { background: radial-gradient(120% 60% at 0% 0%, rgba(160, 90, 210, .35), transparent 60%), linear-gradient(180deg, #4B1470, #2A0847) !important; border-right: 3px solid var(--gold); }
+.dash-aside { background: var(--silk); border-right: 3px solid var(--gold); }
+.auth-layout { background: #2A0847 !important; }
+.auth-layout .auth-bg { background: radial-gradient(60% 55% at 12% 18%, rgba(201, 162, 74, .3), transparent 70%), radial-gradient(55% 60% at 88% 85%, rgba(160, 100, 215, .45), transparent 70%), url('../assets/jali.svg') 0 0 / 56px 56px, linear-gradient(135deg, #2A0847 0%, #4B1470 55%, #2A0847 100%) !important; }
+.auth-layout .auth-form { border-top: 5px solid var(--gold) !important; }
+.wiz-step.is-current, .dash-link.bg-primary { background: var(--gold-grad) !important; color: #2A0847 !important; }
+.stat-tile { border-top-color: var(--gold); }
+.avatar { background: var(--royal); }
+
+/* ---------- Intro splash ---------- */
+.intro-splash { background: radial-gradient(80% 80% at 50% 40%, #5B1F86, #2A0847) !important; }
+.splash-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; animation: splashMark 1.4s ease both; }
+.splash-brand > span { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 6vw, 60px); color: #fff; line-height: 1; }
+.splash-brand sup { font-size: .3em; color: #F3DC93; }
+.splash-brand em { font-family: var(--font-display); font-size: clamp(20px, 3vw, 28px); color: #F3DC93; font-weight: 600; }
+.intro-line { background: var(--gold) !important; }
+
+/* fixes: card background blends with the curve, left panel content centred */
+.biz-card { background: linear-gradient(#F6EAFC, #F6EAFC) padding-box, var(--gold-grad) border-box; }
+.biz-left { display: flex; align-items: center; }
+.biz-left ul { gap: 30px; }
+.biz-left li { font-size: 29px; }
+.matrimonial-hero .hero-actions a:first-child { background: var(--gold-grad) !important; color: #2A0847 !important; border: 0 !important; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+
+/* ---------- Profile cards: identical structure, aligned in every grid ---------- */
+.pcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; align-items: stretch; }
+.pcard { display: flex; flex-direction: column; background: #fff; border: 1px solid #E3CFF0; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 26px rgba(62, 14, 94, .08); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.pcard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(62, 14, 94, .18); border-color: var(--gold); }
+.pcard-top { position: relative; height: 170px; display: grid; place-items: center; background: radial-gradient(90% 90% at 50% 0%, #fff, #F1DFFA); border-bottom: 3px solid transparent; border-image: var(--gold-grad) 1; }
+.pcard-photo { display: grid; place-items: center; width: 100%; height: 100%; }
+.pcard-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pcard-save { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 999px; background: #fff; color: var(--primary); box-shadow: 0 3px 10px rgba(62, 14, 94, .2); transition: background .2s, color .2s; }
+.pcard-save:hover { background: var(--primary); color: #fff; }
+.pcard-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 16px; }
+.pcard-name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin: 0; font-size: 26px; line-height: 1.15; }
+.pcard-name a { color: var(--plum); }
+.pcard-name a:hover { color: var(--primary); }
+.pcard-name span { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--gold-dark); letter-spacing: .02em; white-space: nowrap; }
+.pcard-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.pcard-facts li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; color: var(--muted-foreground); }
+.pcard-facts svg { color: var(--primary); margin-top: 2px; }
+.pcard-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; min-height: 34px; }
+.pcard-tags span { padding: 4px 12px; border-radius: 999px; background: #F1DFFA; color: var(--plum); font-size: 13px; font-weight: 600; }
+.pcard-cta { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; margin: 0 22px 22px; border-radius: 4px; background: var(--royal); color: #fff; font-weight: 700; font-size: 16px; border: 1px solid var(--gold); transition: filter .2s; }
+.pcard-cta:hover { filter: brightness(1.15); }
+.pcard-age { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; background: var(--royal); color: #F3DC93; font-size: 13px; font-weight: 700; letter-spacing: .03em; border: 1px solid var(--gold); }
+.pcard-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pcard-name a { display: block; overflow: hidden; text-overflow: ellipsis; }

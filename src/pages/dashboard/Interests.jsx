@@ -21,13 +21,15 @@ export default function Interests() {
       .then(([s, r]) => setItems({ sent: s.items, received: r.items }))
       .catch(() => {});
   }, []);
+  // Phase 2: also call interestService.respond(interest.id, status)
+  const respond = (interest, status) => setItems((it) => ({ ...it, received: it.received.map((x) => (x.id === interest.id ? { ...x, status } : x)) }));
   const e = EMPTY[tab];
   const list = items[tab];
   return (
     <>
       <DashHeader title="Interests" description="Track interests you have sent and respond to those you have received." />
       <Tabs tabs={TABS} value={tab} onChange={setTab} />
-      {list.length ? list.map((i) => <InterestRow key={i.id} interest={i} direction={tab} />) : <EmptyState icon={e.icon} title={e.title} description={e.text} action={e.action} />}
+      {list.length ? list.map((i) => <InterestRow key={i.id} interest={i} direction={tab} onRespond={respond} />) : <EmptyState icon={e.icon} title={e.title} description={e.text} action={e.action} />}
     </>
   );
 }

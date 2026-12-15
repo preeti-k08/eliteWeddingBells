@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Logo from '../ui/Logo';
+import ContactLines from '../ui/ContactLines';
 import { ROUTES } from '../../constants/routes';
+import { BRAND } from '../../constants/brand';
 
 export default function Footer() {
   return (
@@ -10,8 +12,9 @@ export default function Footer() {
         <div className="footer-inner">
           <div>
             <Logo />
-            <p>A thoughtful place to meet your life partner.<br />Built around the person you are, and the future you imagine.</p>
-            <Heart className="mt-5 text-primary" size={18} />
+            <p className="footer-tagline">{BRAND.tagline}</p>
+            <p className="footer-desc">{BRAND.descriptor}</p>
+            <p className="footer-regions">{BRAND.regions.join(' ◆ ')}</p>
           </div>
           <div>
             <h4>Your journey</h4>
@@ -32,13 +35,15 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h4>Love, with intention</h4>
-            <p>For adults seeking marriage and a lasting partnership. You choose when to publish your profile.</p>
-            <Link to={ROUTES.about} className="mt-3 inline-flex gap-2 text-xs text-primary">Our story <ArrowRight size={13} /></Link>
+            <h4>{BRAND.founder.name}</h4>
+            <p className="footer-role">{BRAND.founder.title}</p>
+            <ContactLines className="contact-lines-footer" />
+            <Link to={ROUTES.about} className="footer-more">Our story <ArrowRight size={14} /></Link>
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} eliteWeddingbells.</span>
+          <span>© {new Date().getFullYear()} Elite Wedding Bells™. All rights reserved.</span>
+          <span>{BRAND.motto.join(' ◆ ')}</span>
         </div>
       </div>
     </footer>

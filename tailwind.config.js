@@ -10,14 +10,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#4F2F73',
+        primary: '#5B1F86',
         border: '#E4DFE7',
         background: '#FFFFFF',
-        secondary: '#F0E8F6',
-        gold: '#C3A56A',
-        lavender: '#D8C8E5',
+        secondary: '#F4E8FB',
+        gold: '#C9A24A',
+        lavender: '#E6D0F4',
         'muted-foreground': '#6D6A73',
-        brand: { 50: '#F0E8F6', 100: '#E6D9F1', 200: '#D2BFE4', 500: '#7B5A9E', 600: '#4F2F73', 700: '#3D2459', 800: '#241636' },
+        brand: { 50: '#F4E8FB', 100: '#EBD9F6', 200: '#DCC1EF', 500: '#7B34A8', 600: '#5B1F86', 700: '#45136A', 800: '#2E0B47' },
         accent: { 100: '#F3ECDD', 300: '#D9C294', 500: '#C3A56A', 600: '#A98B52' },
         ivory: { DEFAULT: '#FBF8F4', dark: '#F0E8F6' },
         ink: { DEFAULT: '#2A252E', soft: '#5E5A65', muted: '#8C8892', line: '#E4DFE7' },

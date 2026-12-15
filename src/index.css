@@ -1,0 +1,7 @@
+/* Design system ported from the reference eliteWeddingbells site */
+@import './styles/reference.css';
+@import './styles/motion.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

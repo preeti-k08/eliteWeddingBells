@@ -6,7 +6,7 @@
  */
 
 export const DEMO_ACCOUNT = {
-  preview: true, displayName: 'Ananya Verma', firstName: 'Ananya', memberSince: 'March 2026', plan: 'Free plan',
+  preview: true, displayName: 'Ananya Verma', firstName: 'Ananya', memberSince: 'March 2026', plan: 'Free plan', email: 'ananya.demo@example.com', phone: '+91 90000 00000',
 };
 
 const profile = (id, o) => ({
@@ -19,7 +19,6 @@ export const DEMO_PROFILES = [
   profile(103, { displayName: 'Kabir Singh Chauhan', age: 30, height: `6'0" (183 cm)`, motherTongue: 'Punjabi', religion: 'Sikh', community: 'Jat Sikh', diet: 'Non-vegetarian', city: 'Chandigarh', state: 'Chandigarh', education: "Master's degree", institution: 'Punjab University', profession: 'Business / Entrepreneur', employer: 'Family agri-business', income: '₹40 lakh+ per year', familyType: 'Joint family', father: 'Business owner', mother: 'Homemaker', siblings: '1 elder sister (married)', createdBy: 'Mother', about: 'I run our family business and enjoy cricket, travel and good food. Family is everything to me. Hoping to meet someone warm, independent and ambitious.', prefAge: '24 – 28', prefReligion: 'Sikh / Hindu', prefCommunity: 'Open', prefEducation: "Bachelor's or above", prefLocation: 'North India' }),
   profile(104, { displayName: 'Vihaan Kulkarni', age: 28, height: `5'9" (175 cm)`, motherTongue: 'Marathi', religion: 'Hindu', community: 'Deshastha Brahmin', diet: 'Vegetarian', city: 'Pune', state: 'Maharashtra', education: "Master's degree", institution: 'COEP Pune', profession: 'Engineering', employer: 'Automotive company', income: '₹22 – 26 lakh per year', familyType: 'Nuclear family', father: 'Professor', mother: 'Homemaker', siblings: 'None', about: 'Mechanical engineer who plays tabla and loves weekend road trips to the Sahyadris. Simple tastes, big on respect and communication.', prefAge: '23 – 27', prefReligion: 'Hindu', prefCommunity: 'Brahmin preferred', prefEducation: "Bachelor's or above", prefLocation: 'Pune or Mumbai' }),
   profile(105, { displayName: 'Aditya Reddy', age: 32, height: `5'10" (178 cm)`, motherTongue: 'Telugu', religion: 'Hindu', community: 'Reddy', diet: 'Non-vegetarian', city: 'Hyderabad', state: 'Telangana', education: "Master's degree", institution: 'University of Hyderabad', profession: 'Healthcare / Medical', employer: 'Multi-speciality hospital', income: '₹30 – 35 lakh per year', familyType: 'Joint family', father: 'Retired civil servant', mother: 'Homemaker', siblings: '1 younger brother', createdBy: 'Brother', about: 'Doctor by profession, musician by passion. I like quiet evenings, good conversations and giving back through weekend health camps.', prefAge: '25 – 30', prefReligion: 'Hindu', prefCommunity: 'Open', prefEducation: "Master's or professional", prefLocation: 'Hyderabad or Bengaluru' }),
-  profile(106, { displayName: 'Ishaan Banerjee', age: 30, height: `5'8" (173 cm)`, motherTongue: 'Bengali', religion: 'Hindu', community: 'Bengali Kayastha', diet: 'Non-vegetarian', city: 'Kolkata', state: 'West Bengal', education: "Master's degree", institution: 'Jadavpur University', profession: 'Education / Academia', employer: 'University', income: '₹14 – 18 lakh per year', familyType: 'Nuclear family', father: 'Retired professor', mother: 'Writer', siblings: '1 elder sister', about: 'Assistant professor who reads too much, cooks a decent fish curry and loves adda over chai. Looking for a thoughtful partner who enjoys ideas and laughter.', prefAge: '24 – 29', prefReligion: 'Hindu', prefCommunity: 'Open', prefEducation: "Master's preferred", prefLocation: 'Kolkata or Bengaluru' }),
 ];
 
 /** The logged-in demo member's own profile (matches the form field names). 6 of 7 sections complete. */
@@ -44,12 +43,11 @@ export const DEMO_INTERESTS = {
   sent: [
     { id: 's1', profileId: '102', profileName: 'Arjun Nair', status: 'accepted', sentAt: '2 days ago' },
     { id: 's2', profileId: '105', profileName: 'Aditya Reddy', status: 'pending', sentAt: '4 days ago' },
-    { id: 's3', profileId: '103', profileName: 'Kabir Singh Chauhan', status: 'declined', sentAt: '1 week ago' },
   ],
   received: [
     { id: 'r1', profileId: '101', profileName: 'Rohan Mehta', status: 'pending', sentAt: 'today' },
     { id: 'r2', profileId: '104', profileName: 'Vihaan Kulkarni', status: 'pending', sentAt: 'yesterday' },
-    { id: 'r3', profileId: '106', profileName: 'Ishaan Banerjee', status: 'accepted', sentAt: '1 week ago' },
+    { id: 'r3', profileId: '103', profileName: 'Kabir Singh Chauhan', status: 'accepted', sentAt: '1 week ago' },
   ],
 };
 

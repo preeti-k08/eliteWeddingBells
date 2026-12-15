@@ -38,7 +38,7 @@ export default function Footer() {
             <h4>{BRAND.founder.name}</h4>
             <p className="footer-role">{BRAND.founder.title}</p>
             <ContactLines className="contact-lines-footer" />
-            <Link to={ROUTES.about} className="footer-more">Our story <ArrowRight size={14} /></Link>
+            <Link to={ROUTES.about} className="footer-more">About us <ArrowRight size={14} /></Link>
           </div>
         </div>
         <div className="footer-bottom">

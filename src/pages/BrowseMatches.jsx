@@ -39,20 +39,20 @@ export default function BrowseMatches() {
           <div className={`${showFilters ? 'block' : 'hidden'} lg:block`}><FilterPanel filters={filters} onChange={setFilters} onApply={() => setApplied(filters)} onClear={clear} /></div>
         </aside>
         <div className="browse-main min-w-0 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div><h1 className="browse-title">Find a match</h1><p className="text-xs text-muted-foreground">Search and filter profiles by what matters to you.</p></div>
-            <form onSubmit={(e) => { e.preventDefault(); setApplied(filters); }} className="flex w-full max-w-xl gap-2" role="search">
+          <div className="browse-head">
+            <div><h1 className="browse-title">Find a match</h1><p>Search and filter profiles by what matters to you.</p></div>
+            <form onSubmit={(e) => { e.preventDefault(); setApplied(filters); }} className="browse-search" role="search">
               <label className="relative flex-1"><span className="sr-only">Search profiles</span>
                 <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
-                <input className="field !pl-11" placeholder="Search by city, profession or education" value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value })} />
+                <input className="!pl-11" placeholder="Search city or profession" value={filters.q} onChange={(e) => setFilters({ ...filters, q: e.target.value })} />
               </label>
-              <Button type="submit" size="lg" className="h-[50px]">Search</Button>
+              <Button type="submit" size="lg">Search</Button>
             </form>
           </div>
           {!isAuthenticated && <LoginPrompt compact title="You are browsing as a visitor — only limited profile previews are shown." />}
-          <div className="flex items-center justify-between gap-4">
-            <p className="text-xs text-muted-foreground">{state.loading ? 'Searching…' : `${state.total} ${state.total === 1 ? 'profile' : 'profiles'}`}</p>
-            <div className="w-48"><Select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)} options={SEARCH_SORT} placeholder="Sort by" /></div>
+          <div className="browse-bar">
+            <p>{state.loading ? 'Searching…' : `${state.total} ${state.total === 1 ? 'profile' : 'profiles'}`}</p>
+            <div className="browse-sort"><Select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)} options={SEARCH_SORT} placeholder="Sort by" /></div>
           </div>
           {!state.loading && (hasFilters && !state.items.length
             ? <ProfileGrid icon={SearchX} emptyTitle="No profiles match these filters" emptyDescription="Try widening your age range or clearing a filter." action={null} />

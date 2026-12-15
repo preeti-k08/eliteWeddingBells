@@ -24,7 +24,7 @@ export const MAIN_NAV = [
   { label: 'Home', to: ROUTES.home },
   { label: 'Find a Match', to: ROUTES.browse },
   { label: 'Membership', to: ROUTES.plans },
-  { label: 'Our Story', to: ROUTES.about },
+  { label: 'About Us', to: ROUTES.about },
   { label: 'Contact', to: ROUTES.contact },
 ];
 

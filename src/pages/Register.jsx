@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
-import { Input, PasswordInput, ChoiceCards, Checkbox } from '../components/ui/FormControls';
+import { Input, PasswordInput, Select, Checkbox } from '../components/ui/FormControls';
 import Button from '../components/ui/Button';
 import Notice, { BACKEND_NOTICE } from '../components/ui/Notice';
 import { useForm, rules } from '../hooks/useForm';
@@ -21,25 +21,42 @@ export default function Register() {
   const form = useForm({ fullName: '', email: '', phone: '', password: '', confirm: '', profileFor: '', terms: false }, validate);
   const { values: v, errors: e, handleChange: h } = form;
   const [done, setDone] = useState(false);
+  const [step, setStep] = useState(1);
+  const STEP1 = ["profileFor", "fullName", "email", "phone"];
+  const next = () => {
+    const errs = validate(v);
+    const bad = STEP1.filter((k) => errs[k]);
+    if (bad.length) { form.setErrors(Object.fromEntries(bad.map((k) => [k, errs[k]]))); return; }
+    form.setErrors({}); setStep(2);
+  };
   return (
     <div className="auth-layout">
-      <div className="auth-photo auth-bg" aria-hidden="true" />
-      <div className="auth-form auth-wide">
-        <span className="eyebrow text-primary">REGISTER</span>
+      <div className="auth-photo auth-bg" aria-hidden="true"></div>
+      <div className="auth-form">
+        <span className="eyebrow text-primary">REGISTER · STEP {step} OF 2</span>
         <h1>Your next chapter starts here.</h1>
-        <p>Create an account for yourself or on behalf of a family member.</p>
-        <form noValidate onSubmit={(ev) => { ev.preventDefault(); setDone(form.check()); }} className="form-stack">
-          <div className="auth-grid">
-            <Input label="Full name" name="fullName" value={v.fullName} onChange={h} error={e.fullName} autoComplete="name" required />
-            <Input label="Email" name="email" type="email" value={v.email} onChange={h} error={e.email} autoComplete="email" required />
-            <Input label="Mobile number" name="phone" type="tel" value={v.phone} onChange={h} error={e.phone} autoComplete="tel" required />
-            <PasswordInput label="Password" name="password" value={v.password} onChange={h} error={e.password} hint="At least 8 characters." autoComplete="new-password" required />
-            <PasswordInput label="Confirm password" name="confirm" value={v.confirm} onChange={h} error={e.confirm} autoComplete="new-password" required />
-          </div>
-          <div className="auth-grid-full"><ChoiceCards label="Profile being created for" name="profileFor" options={PROFILE_FOR} value={v.profileFor} onChange={form.setValue} error={e.profileFor} columns="grid-cols-3 sm:grid-cols-6" required /></div>
-          <Checkbox name="terms" checked={v.terms} onChange={h} error={e.terms} label={<>I agree to the <Link to={ROUTES.terms} className="text-primary underline">Terms &amp; Conditions</Link> and <Link to={ROUTES.privacy} className="text-primary underline">Privacy Policy</Link>.</>} />
-          <Notice tone={done ? 'success' : 'info'}>{done ? 'Details look valid. ' : ''}{BACKEND_NOTICE}</Notice>
-          <Button type="submit" size="lg" className="w-full">Create account</Button>
+        <div className="reg-bar"><i style={{ width: step === 1 ? "50%" : "100%" }} /></div>
+        <form noValidate onSubmit={(ev) => { ev.preventDefault(); if (step === 1) return next(); setDone(form.check()); }} className="form-stack">
+          {step === 1 ? (
+            <>
+              <Select label="Profile being created for" name="profileFor" options={PROFILE_FOR} value={v.profileFor} onChange={h} error={e.profileFor} required />
+              <Input label="Full name" name="fullName" value={v.fullName} onChange={h} error={e.fullName} autoComplete="name" required />
+              <Input label="Email" name="email" type="email" value={v.email} onChange={h} error={e.email} autoComplete="email" required />
+              <Input label="Mobile number" name="phone" type="tel" value={v.phone} onChange={h} error={e.phone} autoComplete="tel" required />
+              <Button type="submit" size="lg" className="w-full">Save &amp; next</Button>
+            </>
+          ) : (
+            <>
+              <PasswordInput label="Password" name="password" value={v.password} onChange={h} error={e.password} hint="At least 8 characters." autoComplete="new-password" required />
+              <PasswordInput label="Confirm password" name="confirm" value={v.confirm} onChange={h} error={e.confirm} autoComplete="new-password" required />
+              <Checkbox name="terms" checked={v.terms} onChange={h} error={e.terms} label={<>I agree to the <Link to={ROUTES.terms} className="text-primary underline">Terms &amp; Conditions</Link> and <Link to={ROUTES.privacy} className="text-primary underline">Privacy Policy</Link>.</>} />
+              <Notice tone={done ? "success" : "info"}>{done ? "Details look valid. " : ""}{BACKEND_NOTICE}</Notice>
+              <div className="reg-actions">
+                <Button type="button" variant="outline" size="lg" onClick={() => setStep(1)}>Back</Button>
+                <Button type="submit" size="lg" className="flex-1">Create account</Button>
+              </div>
+            </>
+          )}
           <p className="text-center text-xs text-muted-foreground">Already registered? <Link to={ROUTES.login} className="text-primary">Log in</Link></p>
         </form>
       </div>

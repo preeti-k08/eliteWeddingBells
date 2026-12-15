@@ -5,7 +5,7 @@ const TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_MB = 5;
 
 /** Profile photo picker. Frontend only: previews the chosen file in the browser, nothing is uploaded (Phase 2: send to the API). */
-export default function PhotoUpload({ value, onChange, label = 'Profile photo' }) {
+export default function PhotoUpload({ value, onChange, label = 'Profile photo', compact = false }) {
   const id = useId();
   const inputRef = useRef(null);
   const [error, setError] = useState('');
@@ -29,7 +29,7 @@ export default function PhotoUpload({ value, onChange, label = 'Profile photo' }
   };
 
   return (
-    <div className="photo-upload">
+    <div className={`photo-upload${compact ? ' photo-upload-compact' : ''}`}>
       <div className="photo-frame" aria-hidden={!preview}>
         {preview ? <img src={preview} alt="Selected profile preview" /> : <UserRound size={56} strokeWidth={1.1} />}
       </div>

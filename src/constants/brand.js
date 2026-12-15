@@ -18,4 +18,5 @@ export const BRAND = {
     { icon: 'heart', title: 'Personalised Service' },
   ],
 };
-export const WHATSAPP_URL = `https://wa.me/${BRAND.phones[1].wa}`;
+export const WHATSAPP_MESSAGE = 'Hello Elite Wedding Bells, I would like to know more about your matrimonial services. Please get in touch with me.';
+export const WHATSAPP_URL = `https://wa.me/${BRAND.phones[1].wa}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;

@@ -5,7 +5,7 @@ import { BRAND } from '../../constants/brand';
 /** Shown once per browser session on first load, then removed. */
 export default function IntroSplash() {
   const [show, setShow] = useState(true);
-  useEffect(() => { const t = setTimeout(() => setShow(false), 2500); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setShow(false), 1350); return () => clearTimeout(t); }, []);
   if (!show) return null;
   return (
     <div className="intro-splash" aria-hidden="true">

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { UserRound, Search, Bookmark, Send, Inbox, Settings, ArrowRight, Check, HeartHandshake } from 'lucide-react';
-import DashHeader from './DashHeader';
+import { ArrowRight, Check, HeartHandshake, Bookmark, Send, Inbox, MapPin, Briefcase } from 'lucide-react';
 import Button from '../../components/ui/Button';
-import ProfileGrid from '../../components/profile/ProfileGrid';
+import Avatar from '../../components/ui/Avatar';
 import { SECTIONS, validateSection } from '../../components/profile/profileSections';
 import { useAuth } from '../../context/AuthContext';
 import { profileService } from '../../services/profileService';
@@ -11,19 +10,12 @@ import { matchService } from '../../services/matchService';
 import { interestService } from '../../services/interestService';
 import { ROUTES } from '../../constants/routes';
 
-const SHORTCUTS = [
-  { label: 'My Profile', text: 'View and edit your profile', icon: UserRound, to: ROUTES.myProfile },
-  { label: 'Browse Matches', text: 'Search and filter profiles', icon: Search, to: ROUTES.browse },
-  { label: 'Shortlisted Profiles', text: 'Profiles you saved', icon: Bookmark, to: ROUTES.shortlisted },
-  { label: 'Interests Sent', text: 'Track your requests', icon: Send, to: ROUTES.interests },
-  { label: 'Interests Received', text: 'Accept or decline', icon: Inbox, to: ROUTES.interests },
-  { label: 'Account Settings', text: 'Email, mobile and password', icon: Settings, to: ROUTES.settings },
-];
 const CHECKLIST = [
-  ['basic', 'Basic information'], ['personal', 'Personal details'], ['career', 'Education & career'], ['family', 'Family details'],
-  ['location', 'Location'], ['preferences', 'Partner preferences'], ['privacy', 'Privacy preferences'],
+  ['basic', 'Basic info'], ['personal', 'Personal'], ['career', 'Education & career'], ['family', 'Family'],
+  ['location', 'Location'], ['preferences', 'Partner preferences'], ['privacy', 'Privacy'],
 ];
 
+/** Compact overview: everything fits on one screen. */
 export default function Dashboard() {
   const { user } = useAuth();
   const [mine, setMine] = useState(null);
@@ -44,50 +36,72 @@ export default function Dashboard() {
   const pct = Math.round((complete / CHECKLIST.length) * 100);
   const pending = data.received.filter((i) => i.status === 'pending').length;
   const hasData = Boolean(mine);
+  const stats = [['Matches', data.matches.length, ROUTES.myMatches, HeartHandshake], ['Shortlisted', data.shortlisted, ROUTES.shortlisted, Bookmark], ['Sent', data.sent.length, ROUTES.interests, Send], ['Received', data.received.length, ROUTES.interests, Inbox]];
 
+  const R = 42, C = 2 * Math.PI * R;
   return (
-    <>
-      <section className="mb-8 border border-border bg-secondary/50 p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div><h2 className="!mb-1 text-3xl">Profile completion</h2><p className="text-xs text-muted-foreground">{pct === 100 ? 'Your profile is complete.' : 'Complete your profile to appear in searches and receive interests.'}</p></div>
-          <Button to={hasData ? ROUTES.editProfile : ROUTES.createProfile} size="lg">{hasData ? 'Complete profile' : 'Create profile'} <ArrowRight /></Button>
-        </div>
-        <div className="mt-5 flex items-center gap-4"><div className="progress-track flex-1 !bg-white" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><div className="progress-fill" style={{ width: `${pct}%` }} /></div><span className="text-xs font-medium">{pct}%</span></div>
-        <ul className="mt-5 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2 lg:grid-cols-4">
-          {CHECKLIST.map(([id, label]) => (
-            <li key={id} className={`flex items-center gap-2 ${done(id) ? '!text-ink' : ''}`}>
-              {done(id) ? <span className="chk-done"><Check size={11} strokeWidth={3} /></span> : <span className="h-3.5 w-3.5 rounded-full border border-lavender bg-white" />}{label}
-            </li>
-          ))}
-        </ul>
-      </section>
+    <div className="ovx">
+      <div className="ovx-top">
+        <section className="ovx-hero">
+          <div className="ovx-hero-id">
+            <Avatar name={user?.displayName || "Member"} size={68} />
+            <div>
+              <span>Member dashboard</span>
+              <h1>{user?.firstName ? `Welcome, ${user.firstName}` : "Welcome"}</h1>
+              <p>{hasData ? `You have ${pending} new interest${pending === 1 ? "" : "s"} waiting for a reply.` : "Your matrimonial dashboard."}</p>
+            </div>
+          </div>
+          <div className="ovx-hero-actions">
+            <Button to={ROUTES.browse}>Find matches <ArrowRight /></Button>
+            <Link to={ROUTES.interests} className="ovx-ghost">View interests</Link>
+          </div>
+        </section>
 
-      <DashHeader title={user?.firstName ? `Welcome, ${user.firstName}` : 'Welcome'} description={hasData ? `You have ${pending} new interest${pending === 1 ? '' : 's'} waiting for a reply.` : 'Your matrimonial dashboard.'} />
+        <section className="ovx-complete">
+          <div className="ovx-ring" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+            <svg viewBox="0 0 100 100" width="104" height="104">
+              <defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F3DC93" /><stop offset="1" stopColor="#9C7425" /></linearGradient></defs>
+              <circle cx="50" cy="50" r={R} fill="none" stroke="#EBD9F6" strokeWidth="9" />
+              <circle cx="50" cy="50" r={R} fill="none" stroke="url(#ringG)" strokeWidth="9" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - pct / 100)} transform="rotate(-90 50 50)" />
+            </svg>
+            <strong>{pct}%</strong>
+          </div>
+          <div className="ovx-complete-body">
+            <h2>Profile completion</h2>
+            <p>{pct === 100 ? "Your profile is complete." : "Finish the remaining sections to appear in searches."}</p>
+            <Button to={hasData ? ROUTES.editProfile : ROUTES.createProfile} size="sm">{hasData ? "Complete profile" : "Create profile"} <ArrowRight /></Button>
+          </div>
+          <ul className="ovx-steps">
+            {CHECKLIST.map(([id, label]) => <li key={id} className={done(id) ? "is-done" : ""}>{done(id) ? <Check size={13} strokeWidth={3} /> : <i />}{label}</li>)}
+          </ul>
+        </section>
+      </div>
 
       {hasData && (
-        <div className="stat-tiles">
-          {[['Recommended matches', data.matches.length, ROUTES.myMatches, HeartHandshake], ['Shortlisted', data.shortlisted, ROUTES.shortlisted, Bookmark], ['Interests sent', data.sent.length, ROUTES.interests, Send], ['Interests received', data.received.length, ROUTES.interests, Inbox]].map(([label, n, to, Icon]) => (
-            <Link key={label} to={to} className="stat-tile"><Icon size={22} strokeWidth={1.5} /><strong>{n}</strong><span>{label}</span></Link>
+        <div className="ovx-stats">
+          {stats.map(([label, n, to, Icon]) => (
+            <Link key={label} to={to} className="ovx-stat"><span className="ovx-stat-ic"><Icon size={22} strokeWidth={1.8} /></span><div><strong>{n}</strong><em>{label}</em></div></Link>
           ))}
         </div>
       )}
 
       {hasData && data.matches.length > 0 && (
-        <section className="mb-10">
-          <div className="mb-4 flex items-end justify-between gap-4"><h2 className="!mb-0 text-3xl">Recommended for you</h2><Link to={ROUTES.myMatches} className="flex items-center gap-1 text-xs text-primary">View all <ArrowRight size={14} /></Link></div>
-          <ProfileGrid profiles={data.matches.slice(0, 3)} />
+        <section className="ovx-recs">
+          <div className="ovx-recs-head"><h2>Recommended for you</h2><Link to={ROUTES.myMatches}>View all <ArrowRight size={14} /></Link></div>
+          <div className="ovx-rec-grid">
+            {data.matches.slice(0, 5).map((p) => (
+              <Link key={p.id} to={ROUTES.profile(p.id)} className="ovx-rec">
+                <Avatar name={p.displayName} size={64} />
+                <strong>{p.displayName}</strong>
+                <b>{p.age} yrs</b>
+                <span><MapPin size={13} />{p.city}</span>
+                <span><Briefcase size={13} />{p.profession}</span>
+                <i>View profile <ArrowRight size={13} /></i>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
-
-      <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-        {SHORTCUTS.map(({ label, text, icon: Icon, to }) => (
-          <Link key={label} to={to} className="group bg-white p-6 transition-colors hover:bg-secondary/60">
-            <Icon size={22} strokeWidth={1.4} className="text-gold" />
-            <h3 className="mt-4 text-2xl">{label}</h3><p className="mt-1 text-xs text-muted-foreground">{text}</p>
-            <ArrowRight size={15} className="mt-4 text-primary transition-transform group-hover:translate-x-1" />
-          </Link>
-        ))}
-      </div>
-    </>
+    </div>
   );
 }

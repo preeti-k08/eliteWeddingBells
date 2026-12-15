@@ -24,7 +24,7 @@ export default function Login() {
 
   return (
     <div className="auth-layout">
-      <div className="auth-photo auth-bg" aria-hidden="true" />
+      <div className="auth-photo auth-bg" aria-hidden="true"></div>
       <div className="auth-form">
         <span className="eyebrow text-primary">WELCOME BACK</span>
         <h1>Log in to continue.</h1>

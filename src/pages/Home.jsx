@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowDown, UserPlus, SlidersHorizontal, Bookmark, MessagesSquare, Users, Lock, HeartHandshake, Search, ShieldCheck, Heart, Mail } from 'lucide-react';
+import { ArrowRight, UserPlus, SlidersHorizontal, Bookmark, MessagesSquare, Users, Lock, HeartHandshake, Search, ShieldCheck, Heart, Mail } from 'lucide-react';
 import Button from '../components/ui/Button';
 import SectionHeading from '../components/ui/SectionHeading';
 import Accordion from '../components/ui/Accordion';
@@ -31,7 +31,7 @@ export default function Home() {
         <img src="/media/hero.jpg" className="hero-blur" alt="" aria-hidden="true" />
         <img src="/media/hero.jpg" className="hero-photo" alt="A couple walking together in a flowering garden" decoding="async" />
         <div className="hero-content matrimonial-hero-copy reveal">
-          <BrandMark size={84} className="hero-mark" />
+          <BrandMark size={116} className="hero-mark" />
           <p className="hero-descriptor">{BRAND.descriptor}</p>
           <h1>Elite Wedding Bells<sup>™</sup></h1>
           <p className="hero-tagline">{BRAND.tagline}</p>
@@ -43,7 +43,6 @@ export default function Home() {
             <Button to={ROUTES.login} variant="outlineLight" size="lg">Log in</Button>
           </div>
         </div>
-        <a href="#how-it-works" className="hero-bottom" aria-label="Scroll to how it works"><ArrowDown /></a>
       </section>
 
       <section className="biz-section">

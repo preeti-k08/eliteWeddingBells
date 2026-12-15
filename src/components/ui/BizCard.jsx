@@ -7,7 +7,7 @@ const Rings = (props) => (
 );
 const ICONS = { rings: Rings, gem: Gem, globe: Globe, heart: Heart };
 
-/** Mirrors the client's business card: services on purple, founder and phone numbers on lavender. */
+/** Services on a purple dome panel, founder and phone numbers on the lavender side. */
 export default function BizCard() {
   const { founder, motto } = BRAND;
   return (
@@ -21,8 +21,8 @@ export default function BizCard() {
         </ul>
       </div>
       <div className="biz-right">
+        <span className="biz-badge">{founder.title}</span>
         <h3>{founder.name}</h3>
-        <p className="biz-title"><i />{founder.title}<i /></p>
         <ContactLines />
         <p className="biz-motto">{motto.map((m, i) => <span key={m}>{m}{i < motto.length - 1 && <b>◆</b>}</span>)}</p>
       </div>

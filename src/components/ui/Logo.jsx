@@ -5,7 +5,7 @@ import BrandMark from './BrandMark';
 export default function Logo({ compact = false }) {
   return (
     <Link to={ROUTES.home} className={`brand-logo${compact ? ' brand-logo-compact' : ''}`} aria-label="Elite Wedding Bells home">
-      <BrandMark size={compact ? 40 : 52} />
+      <BrandMark size={compact ? 46 : 62} />
       <span className="brand-text"><span>Elite</span><span>Wedding Bells<sup>™</sup></span></span>
     </Link>
   );

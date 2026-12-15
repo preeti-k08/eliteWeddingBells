@@ -15,7 +15,7 @@ export default function ProfileCard({ profile: p, onShortlist, onRemove }) {
     <article className="pcard">
       <div className="pcard-top">
         <Link to={ROUTES.profile(p.id)} className="pcard-photo" aria-label={`View ${p.displayName}'s profile`}>
-          {p.photoUrl ? <img src={p.photoUrl} alt="" loading="lazy" /> : <Avatar name={p.displayName} size={112} />}
+          {p.photoUrl ? <img src={p.photoUrl} alt="" loading="lazy" /> : <Avatar name={p.displayName} size={80} />}
         </Link>
         {p.age && <span className="pcard-age">{p.age} yrs</span>}
         {onRemove

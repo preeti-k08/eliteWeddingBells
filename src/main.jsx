@@ -4,10 +4,10 @@ import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import './index.css';
 
-// Intro splash plays once per browser session; the hero waits for it via --intro.
+// Only Login/Register open like a wedding card (CardOpen); it sets --intro per route.
 const firstVisit = !sessionStorage.getItem('ewb_intro');
 sessionStorage.setItem('ewb_intro', '1');
-document.documentElement.style.setProperty('--intro', firstVisit ? '1.6s' : '0s');
+document.documentElement.style.setProperty('--intro', ['/login', '/register'].includes(location.pathname) ? '1.5s' : '0s');
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

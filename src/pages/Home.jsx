@@ -31,7 +31,7 @@ export default function Home() {
         <img src="/media/hero.jpg" className="hero-blur" alt="" aria-hidden="true" />
         <img src="/media/hero.jpg" className="hero-photo" alt="A couple walking together in a flowering garden" decoding="async" />
         <div className="hero-content matrimonial-hero-copy reveal">
-          <BrandMark size={116} className="hero-mark" />
+          <BrandMark size={124} className="hero-mark" sprinkle="hero" />
           <p className="hero-descriptor">{BRAND.descriptor}</p>
           <h1>Elite Wedding Bells<sup>™</sup></h1>
           <p className="hero-tagline">{BRAND.tagline}</p>

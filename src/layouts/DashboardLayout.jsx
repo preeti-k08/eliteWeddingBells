@@ -3,6 +3,7 @@ import Navbar from '../components/layout/Navbar';
 import DashboardSidebar from '../components/layout/DashboardSidebar';
 import BackButton from '../components/ui/BackButton';
 import Notice from '../components/ui/Notice';
+import CardOpen from '../components/ui/CardOpen';
 import PreviewSwitch from '../components/ui/PreviewSwitch';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { useAuth } from '../context/AuthContext';
@@ -14,6 +15,7 @@ export default function DashboardLayout() {
   const { pathname } = useLocation();
   return (
     <div className="flex min-h-screen flex-col">
+      <CardOpen />
       <Navbar />
       <div className="dash-wrap flex-1">
         <aside className="dash-aside"><DashboardSidebar /></aside>

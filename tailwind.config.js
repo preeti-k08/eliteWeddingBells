@@ -23,7 +23,7 @@ export default {
         ink: { DEFAULT: '#2A252E', soft: '#5E5A65', muted: '#8C8892', line: '#E4DFE7' },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       fontSize: { xs: ['0.875rem', '1.55'], sm: ['1rem', '1.65'] },

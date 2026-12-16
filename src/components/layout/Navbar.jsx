@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import Logo from '../ui/Logo';
 import Button from '../ui/Button';
@@ -8,6 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
   const { isAuthenticated } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -29,6 +30,7 @@ export default function Navbar() {
           <button className="p-2 md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
+      <span key={pathname} className="nav-sweep" aria-hidden="true" />
       {open && (
         <nav className="page-shell grid gap-4 pb-6 md:hidden" aria-label="Mobile navigation">
           {MAIN_NAV.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>{n.label}</Link>)}

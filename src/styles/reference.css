@@ -1,6 +1,7 @@
 :root {
   --font-sans: "DM Sans", sans-serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", "Times New Roman", Georgia, serif;
+  --font-caps: "Cinzel", "Trajan Pro", Georgia, serif;
   --background: oklch(1 0 0);
   --foreground: oklch(0.26 0.03 310);
   --primary: oklch(0.38 0.09 307);

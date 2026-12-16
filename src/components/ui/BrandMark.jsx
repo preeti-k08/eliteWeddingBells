@@ -1,9 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
-// Centre line of the crescent in the logo, as fractions of the image (0..1), from the top tip round to the right tip.
-const CURVE = [[0.336, 0.148], [0.234, 0.234], [0.148, 0.352], [0.109, 0.484], [0.133, 0.609], [0.211, 0.711], [0.328, 0.781], [0.469, 0.816], [0.625, 0.813], [0.766, 0.773], [0.859, 0.703], [0.903, 0.641]];
+// The golden ring of the logo, as fractions of the image (0..1): from beside the crown, down the left,
+// round the bottom and up the right side.
+const CURVE = Array.from({ length: 17 }, (_, i) => {
+  const a = ((-105 - (i * 255) / 16) * Math.PI) / 180;
+  return [0.5 + 0.475 * Math.cos(a), 0.508 + 0.475 * Math.sin(a)];
+});
 const N = CURVE.length - 1;
 
 function pointAt(t) {
@@ -29,7 +33,7 @@ function curvePath(size) {
 }
 
 /**
- * Client EWB logo. With `sprinkle`, a bright light runs along the crescent on every page load (about 4s) and
+ * Client EWB logo. With `sprinkle`, a bright light runs round the golden ring on every page load (about 4s) and
  * leaves a trail of golden glitter: dots and tiny stars that swirl outward, then dissipate.
  */
 export default function BrandMark({ size = 56, className = '', sprinkle = '' }) {
@@ -53,18 +57,29 @@ export default function BrandMark({ size = 56, className = '', sprinkle = '' }) 
         dx: ox * out + px2 * sw * 0.4,
         dy: oy * out + py2 * sw * 0.4 + fall,
         s: Math.max(1.6, size * rand(0.018, 0.065)),
-        d: rand(1.0, 1.7),
-        t: t * 2.7 + rand(0, 0.2),
+        d: rand(1.2, 2.0),
+        t: t * 3.4 + rand(0, 0.2),
         star: Math.random() > 0.55,
       };
     });
     return { dots, path: curvePath(size) };
   });
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    if (!sprinkle) return undefined;
+    if (document.documentElement.dataset.card !== 'on') { const t = setTimeout(() => setGo(true), 300); return () => clearTimeout(t); }
+    const on = () => setGo(true);
+    window.addEventListener('ewb-card-done', on);
+    return () => window.removeEventListener('ewb-card-done', on);
+  }, [sprinkle]);
   return (
     <span className={`ewb-wrap ${className}`} style={{ width: size, height: size }}>
       <img src="/media/ewb-logo.png" width={size} height={size} alt="Elite Wedding Bells logo" className="ewb-mark" />
       {fx && (
-        <span className="ewb-sprinkle" aria-hidden="true">
+        <span className={`ewb-sprinkle${go ? ' go' : ''}`} aria-hidden="true">
+          <svg className="ewb-trail" width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+            <path d={fx.path} pathLength="1" />
+          </svg>
           <b className="ewb-head" style={{ offsetPath: `path('${fx.path}')`, '--hs': `${Math.max(7, size * 0.09)}px` }} />
           {fx.dots.map((p, i) => (
             <i key={i} className={p.star ? 'is-star' : ''} style={{ left: p.x, top: p.y, '--mx': `${p.mx}px`, '--my': `${p.my}px`, '--dx': `${p.dx}px`, '--dy': `${p.dy}px`, '--s': `${p.s}px`, '--d': `${p.d}s`, '--t': `${p.t}s` }} />

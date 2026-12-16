@@ -967,9 +967,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *:before,
-  *:after {
+  *:not(:is(.nav-sweep, .ewb-sprinkle, .ewb-sprinkle *, .petal-fall, .petal-fall *, .invite, .invite *)),
+  *:not(:is(.nav-sweep, .ewb-sprinkle, .ewb-sprinkle *, .petal-fall, .petal-fall *, .invite, .invite *)):before,
+  *:not(:is(.nav-sweep, .ewb-sprinkle, .ewb-sprinkle *, .petal-fall, .petal-fall *, .invite, .invite *)):after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

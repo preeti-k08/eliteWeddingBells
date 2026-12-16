@@ -5,12 +5,14 @@ import Logo from '../ui/Logo';
 import Button from '../ui/Button';
 import { MAIN_NAV, ROUTES } from '../../constants/routes';
 import { useAuth } from '../../context/AuthContext';
+import { applyIntro } from '../../utils/intro';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const { isAuthenticated } = useAuth();
   const [scrolled, setScrolled] = useState(false);
+  applyIntro(pathname); // timings for this page's navbar line
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
@@ -35,7 +37,7 @@ export default function Navbar() {
         <nav className="page-shell grid gap-4 pb-6 md:hidden" aria-label="Mobile navigation">
           {MAIN_NAV.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>{n.label}</Link>)}
           <Link to={isAuthenticated ? ROUTES.dashboard : ROUTES.login} onClick={() => setOpen(false)}>{isAuthenticated ? "My account" : "Log in"}</Link>
-          <Button to={ROUTES.register} onClick={() => setOpen(false)}>Register Free</Button>
+          <Button to={isAuthenticated ? ROUTES.browse : ROUTES.register} onClick={() => setOpen(false)}>{isAuthenticated ? "Explore Matches" : "Register Free"}</Button>
         </nav>
       )}
     </header>

@@ -1,13 +1,14 @@
-import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, UserRound, PenLine, HeartHandshake, Bookmark, Send, Settings } from 'lucide-react';
-import { DASHBOARD_NAV } from '../../constants/routes';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, UserRound, PenLine, HeartHandshake, Bookmark, Send, Settings, LogOut } from 'lucide-react';
+import { DASHBOARD_NAV, ROUTES } from '../../constants/routes';
 import Avatar from '../ui/Avatar';
 import { useAuth } from '../../context/AuthContext';
 
 const Icons = { LayoutDashboard, UserRound, PenLine, HeartHandshake, Bookmark, Send, Settings };
 
 export default function DashboardSidebar() {
-  const { user } = useAuth();
+  const { user, account, logout } = useAuth();
+  const navigate = useNavigate();
   return (
     <nav aria-label="Account" className="dashboard-sidebar">
       {user?.displayName && (
@@ -21,6 +22,11 @@ export default function DashboardSidebar() {
           </NavLink>
         );
       })}
+      {account && (
+        <button type="button" onClick={() => { logout(); navigate(ROUTES.home); }} className="flex shrink-0 items-center gap-2.5 rounded-[3px] px-3.5 py-2.5 dash-link font-medium text-ink hover:bg-secondary">
+          <LogOut size={16} />Log out
+        </button>
+      )}
     </nav>
   );
 }

@@ -2,11 +2,6 @@
   command = "npm run build"
   publish = "dist"
 
-# Testing view (Visitor | Member switch) ON for the deployed preview.
-# Remove this block (or set to "false") before the real launch.
-[build.environment]
-  VITE_PREVIEW_SWITCH = "true"
-
 # React Router: make direct links like /about or /dashboard work on refresh.
 [[redirects]]
   from = "/*"

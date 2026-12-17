@@ -1,6 +1,7 @@
 import { request, requestList } from './api';
 import { isDemo, later } from './demo';
-import { DEMO_PROFILES, DEMO_MY_PROFILE } from '../data/demoData';
+import { loadProfile, saveProfile } from './localProfile';
+import { DEMO_PROFILES } from '../data/demoData';
 
 const has = (hay, needle) => !needle || String(hay || '').toLowerCase().includes(String(needle).toLowerCase());
 
@@ -22,7 +23,7 @@ function demoSearch(f = {}) {
 export const profileService = {
   search: (filters) => (isDemo() ? later(demoSearch(filters)) : requestList('/profiles', { params: filters })),
   getById: (id) => (isDemo() ? later(DEMO_PROFILES.find((p) => p.id === String(id)) || null) : request(`/profiles/${id}`)),
-  getMine: () => (isDemo() ? later(DEMO_MY_PROFILE) : request('/profiles/me')),
-  create: (payload) => request('/profiles', { method: 'POST', body: payload }),
-  update: (payload) => request('/profiles/me', { method: 'PUT', body: payload }),
+  getMine: () => (isDemo() ? later(loadProfile()) : request('/profiles/me')),
+  create: (payload) => (isDemo() ? saveProfile(payload) : request('/profiles', { method: 'POST', body: payload })),
+  update: (payload) => (isDemo() ? saveProfile(payload) : request('/profiles/me', { method: 'PUT', body: payload })),
 };

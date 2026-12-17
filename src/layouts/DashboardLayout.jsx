@@ -4,7 +4,6 @@ import Footer from '../components/layout/Footer';
 import DashboardSidebar from '../components/layout/DashboardSidebar';
 import BackButton from '../components/ui/BackButton';
 import Notice from '../components/ui/Notice';
-import PreviewSwitch from '../components/ui/PreviewSwitch';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { useAuth } from '../context/AuthContext';
 
@@ -25,7 +24,6 @@ export default function DashboardLayout() {
         </main>
       </div>
       <Footer />
-      <PreviewSwitch />
     </div>
   );
 }

@@ -3,13 +3,15 @@ import { profileService } from '../../services/profileService';
 import { useNavigate } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import Button from '../ui/Button';
-import Notice, { BACKEND_NOTICE } from '../ui/Notice';
+import Notice, { BACKEND_NOTICE, DEMO_PROFILE_NOTICE } from '../ui/Notice';
 import { SECTIONS, INITIAL_CREATOR, INITIAL_PROFILE, validateSection } from './profileSections';
+import { useAuth } from '../../context/AuthContext';
 import { ROUTES } from '../../constants/routes';
 
 /** Edit all sections on one page (accordion). Includes Partner Preferences and Privacy. */
 export default function ProfileEditForm() {
   const navigate = useNavigate();
+  const { account } = useAuth();
   const [creator, setCreator] = useState(INITIAL_CREATOR);
   const [profile, setProfile] = useState(INITIAL_PROFILE);
   const [errors, setErrors] = useState({});
@@ -26,12 +28,13 @@ export default function ProfileEditForm() {
   };
   const setCreatorField = (k, v) => setCreator((c) => ({ ...c, [k]: v }));
 
-  const save = (ev) => {
+  const save = async (ev) => {
     ev.preventDefault();
     const all = {};
     let firstBad = null;
     SECTIONS.forEach((s) => { const f = validateSection(s, profile, creator); if (Object.keys(f).length) { Object.assign(all, f); firstBad ||= s.id; } });
     setErrors(all);
+    if (account) await profileService.update({ creator, profile });
     setSaved(!firstBad);
     if (firstBad) setOpen(firstBad);
   };
@@ -46,7 +49,7 @@ export default function ProfileEditForm() {
           {open === s.id && <div className="border-t border-border p-5"><s.Fields p={profile} c={creator} e={errors} h={h} setCreator={setCreatorField} /></div>}
         </section>
       ))}
-      <Notice tone={saved ? 'success' : 'info'}>{saved ? 'Looks good. ' : ''}{BACKEND_NOTICE}</Notice>
+      <Notice tone={saved ? 'success' : 'info'}>{saved ? (account ? 'Saved. ' : 'Looks good. ') : ''}{account ? DEMO_PROFILE_NOTICE : BACKEND_NOTICE}</Notice>
       <div className="flex justify-end gap-3 pt-2">
         <Button variant="outline" size="lg" onClick={() => navigate(ROUTES.myProfile)}>Cancel</Button>
         <Button type="submit" size="lg">Save changes</Button>

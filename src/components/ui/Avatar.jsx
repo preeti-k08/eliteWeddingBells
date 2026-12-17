@@ -50,7 +50,8 @@ function Portrait({ t, size }) {
   );
 }
 
-export default function Avatar({ name, className = '', size = 64 }) {
+export default function Avatar({ name, src, className = '', size = 64 }) {
+  if (src) return <img src={src} alt="" className={`avatar ${className}`} style={{ width: size, height: size, objectFit: 'cover' }} />;
   const traits = DEMO_AVATARS[name];
   if (traits) return <div className={`avatar avatar-portrait ${className}`} style={{ width: size, height: size }} aria-hidden="true"><Portrait t={traits} size={size} /></div>;
   return (

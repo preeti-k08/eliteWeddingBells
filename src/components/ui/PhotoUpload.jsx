@@ -13,6 +13,7 @@ export default function PhotoUpload({ value, onChange, label = 'Profile photo', 
 
   useEffect(() => {
     if (!value) { setPreview(''); return undefined; }
+    if (typeof value === 'string') { setPreview(value); return undefined; } // already saved
     const url = URL.createObjectURL(value);
     setPreview(url);
     return () => URL.revokeObjectURL(url);

@@ -1,13 +1,9 @@
 /**
  * DEMO DATA — TESTING AID ONLY.
- * Every name, detail and number below is invented so the logged-in (Member preview) screens look realistic.
- * It is only served while the "Member" testing switch is on. Delete this file (and src/services/demo.js)
+ * Every name, detail and number below is invented so the logged-in screens look realistic.
+ * It is only served to a logged-in demo account. Delete this file (and src/services/demo.js)
  * before launch; the app falls back to its normal empty states.
  */
-
-export const DEMO_ACCOUNT = {
-  preview: true, displayName: 'Ananya Verma', firstName: 'Ananya', memberSince: 'March 2026', plan: 'Free plan', email: 'ananya.demo@example.com', phone: '+91 90000 00000',
-};
 
 const profile = (id, o) => ({
   id: String(id), maritalStatus: 'Never married', country: 'India', createdBy: 'Self', ...o,
@@ -22,35 +18,6 @@ export const DEMO_PROFILES = [
 ];
 
 /** The logged-in demo member's own profile (matches the form field names). 6 of 7 sections complete. */
-export const DEMO_MY_PROFILE = {
-  creator: { relation: 'self' },
-  profile: {
-    photo: null, fullName: 'Ananya Verma', gender: 'Female', dob: '1998-08-14', maritalStatus: 'Never married',
-    heightCm: '165', motherTongue: 'Hindi', diet: 'Vegetarian', smoking: 'No', drinking: 'No',
-    about: 'Marketing professional who loves reading, classical dance and weekend trips. Close to my family and looking for a kind, ambitious partner who enjoys both quiet evenings and new adventures.',
-    education: "Master's degree", institution: 'Delhi University', profession: 'Arts / Media / Design', employer: 'Media agency', annualIncome: '₹14 – 18 lakh per year',
-    familyType: 'Nuclear family', familyValues: 'Moderate', fatherOccupation: 'Retired government officer', motherOccupation: 'Teacher', siblings: '1 younger brother',
-    religion: 'Hindu', community: 'Kayastha', subCommunity: '', gotra: '', manglik: 'No', birthTime: '', birthPlace: 'New Delhi',
-    country: 'India', state: 'Delhi', city: 'New Delhi', relocate: 'Yes',
-    prefAgeMin: '27', prefAgeMax: '33', prefReligion: 'Hindu', prefCommunity: 'Open', prefEducation: "Bachelor's degree", prefProfession: 'Any', prefLocation: 'Delhi NCR, Bengaluru, Mumbai', prefNotes: 'Family-oriented, ambitious and kind.',
-    visibility: '', contactVisibility: '', hidePhotoUntilInterest: false,
-  },
-};
-
-export const DEMO_SHORTLIST_IDS = ['101', '104', '105'];
-
-export const DEMO_INTERESTS = {
-  sent: [
-    { id: 's1', profileId: '102', profileName: 'Arjun Nair', status: 'accepted', sentAt: '2 days ago' },
-    { id: 's2', profileId: '105', profileName: 'Aditya Reddy', status: 'pending', sentAt: '4 days ago' },
-  ],
-  received: [
-    { id: 'r1', profileId: '101', profileName: 'Rohan Mehta', status: 'pending', sentAt: 'today' },
-    { id: 'r2', profileId: '104', profileName: 'Vihaan Kulkarni', status: 'pending', sentAt: 'yesterday' },
-    { id: 'r3', profileId: '103', profileName: 'Kabir Singh Chauhan', status: 'accepted', sentAt: '1 week ago' },
-  ],
-};
-
 /**
  * Illustrated portrait for the logged-in demo member only (keyed by display name). Everyone else shows initials.
  * skin: tone, hair: colour, style: short | side | turban | long, shirt/bg: colours, beard: none | stubble | full, glasses: bool.

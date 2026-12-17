@@ -23,7 +23,7 @@ export default function MyProfile() {
       {mine && (
         <>
           <div className="mp-hero">
-            <Avatar name={p.fullName} size={72} />
+            <Avatar name={p.fullName} src={p.photo} size={72} />
             <div>
               <h2>{p.fullName}</h2>
               <p><span><Briefcase size={15} />{p.profession}</span><span><MapPin size={15} />{[p.city, p.country].filter(Boolean).join(', ')}</span></p>

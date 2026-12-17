@@ -153,7 +153,7 @@ export function validateSection(section, profile, creator) {
 
 /** Labelled values for the Review screen. */
 export const REVIEW_ROWS = {
-  basic: (p, c) => [['Created by', O.PROFILE_FOR.find((x) => x.value === c.relation)?.label], ['Profile photo', p.photo ? p.photo.name : ''], ['Full name', p.fullName], ['Gender', p.gender], ['Date of birth', p.dob], ['Marital status', p.maritalStatus]],
+  basic: (p, c) => [['Created by', O.PROFILE_FOR.find((x) => x.value === c.relation)?.label], ['Profile photo', p.photo ? 'Added' : ''], ['Full name', p.fullName], ['Gender', p.gender], ['Date of birth', p.dob], ['Marital status', p.maritalStatus]],
   personal: (p) => [['Height (cm)', p.heightCm], ['Mother tongue', p.motherTongue], ['Diet', p.diet], ['Smoking', p.smoking], ['Drinking', p.drinking], ['About', p.about]],
   career: (p) => [['Education', p.education], ['Institution', p.institution], ['Profession', p.profession], ['Employer', p.employer], ['Annual income', p.annualIncome]],
   family: (p) => [['Family type', p.familyType], ['Family values', p.familyValues], ["Father's occupation", p.fatherOccupation], ["Mother's occupation", p.motherOccupation], ['Siblings', p.siblings]],

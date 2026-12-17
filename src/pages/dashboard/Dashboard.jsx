@@ -44,7 +44,7 @@ export default function Dashboard() {
       <div className="ovx-top">
         <section className="ovx-hero">
           <div className="ovx-hero-id">
-            <Avatar name={user?.displayName || "Member"} size={68} />
+            <Avatar name={user?.displayName || "Member"} src={mine?.profile.photo} size={68} />
             <div>
               <span>Member dashboard</span>
               <h1>{user?.firstName ? `Welcome, ${user.firstName}` : "Welcome"}</h1>

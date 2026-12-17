@@ -1,7 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { profileService } from '../../services/profileService';
+import { ROUTES } from '../../constants/routes';
 import { ArrowLeft, ArrowRight, Check, Pencil, Save } from 'lucide-react';
 import Button from '../ui/Button';
-import Notice, { BACKEND_NOTICE } from '../ui/Notice';
+import Notice, { BACKEND_NOTICE, DEMO_PROFILE_NOTICE } from '../ui/Notice';
 import { SECTIONS, INITIAL_CREATOR, INITIAL_PROFILE, validateSection, REVIEW_ROWS } from './profileSections';
 
 /** Multi-step create-profile flow: 8 sections + review. Frontend only. */
@@ -12,6 +16,18 @@ export default function ProfileWizard() {
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [draftNote, setDraftNote] = useState(false);
+
+  const { account } = useAuth();
+  const navigate = useNavigate();
+  const note = account ? DEMO_PROFILE_NOTICE : BACKEND_NOTICE;
+  // Resume what this account saved earlier.
+  useEffect(() => {
+    if (!account) return;
+    profileService.getMine().then((m) => {
+      if (m) { setCreator(m.creator); setProfile(m.profile); } else setProfile((p) => ({ ...p, fullName: account.displayName }));
+    });
+  }, []);
+  const keep = () => (account ? profileService.update({ creator, profile }).catch(() => setErrors({ save: 'Could not save.' })) : Promise.resolve());
 
   const total = SECTIONS.length;
   const review = step === total;
@@ -27,16 +43,17 @@ export default function ProfileWizard() {
   const next = () => {
     const found = validateSection(section, profile, creator);
     setErrors(found);
-    if (Object.keys(found).length === 0) { setStep((s) => s + 1); setDraftNote(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (Object.keys(found).length === 0) { keep(); setStep((s) => s + 1); setDraftNote(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   };
   const back = () => { setErrors({}); setStep((s) => Math.max(0, s - 1)); };
-  const submit = () => {
+  const submit = async () => {
     const firstBad = SECTIONS.findIndex((s) => Object.keys(validateSection(s, profile, creator)).length);
     if (firstBad >= 0) { setStep(firstBad); setErrors(validateSection(SECTIONS[firstBad], profile, creator)); return; }
+    if (account) { await keep(); navigate(ROUTES.myProfile); return; }
     setSubmitted(true);
   };
 
-  if (submitted) return <Notice tone="success">Your profile details passed validation. {BACKEND_NOTICE}</Notice>;
+  if (submitted) return <Notice tone="success">Your profile details passed validation. Register or log in to save a profile.</Notice>;
 
   const pct = Math.round((step / total) * 100);
   return (
@@ -78,13 +95,13 @@ export default function ProfileWizard() {
         </div>
       )}
 
-      {draftNote && <Notice tone="success">Draft kept in this browser tab only. {BACKEND_NOTICE}</Notice>}
-      {!draftNote && <Notice>{BACKEND_NOTICE}</Notice>}
+      {draftNote && <Notice tone="success">{account ? 'Draft saved. ' : 'Draft kept in this browser tab only. '}{note}</Notice>}
+      {!draftNote && <Notice>{note}</Notice>}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Button variant="outline" size="lg" disabled={step === 0} onClick={back}><ArrowLeft />Previous</Button>
         <div className="flex flex-wrap gap-3">
-          {!review && <Button variant="ghost" size="lg" onClick={() => setDraftNote(true)}><Save />Save draft</Button>}
+          {!review && <Button variant="ghost" size="lg" onClick={() => { keep(); setDraftNote(true); }}><Save />Save draft</Button>}
           {review ? <Button size="lg" onClick={submit}>Submit profile <ArrowRight /></Button> : <Button size="lg" onClick={next}>{step === total - 1 ? 'Review profile' : 'Save & continue'}<ArrowRight /></Button>}
         </div>
       </div>

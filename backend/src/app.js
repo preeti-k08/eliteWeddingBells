@@ -8,7 +8,7 @@ import { errorHandler, notFound } from './middleware/errorHandler.js';
 import routes from './routes/index.js';
 
 const app = express();
-app.set('trust proxy', 1); // behind Nginx / the host's proxy: use the real visitor IP for rate limiting
+app.set('trust proxy', env.trustProxy); // behind proxies: use the real visitor IP for rate limiting
 app.disable('x-powered-by');
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'same-site' } }));
 app.use(cors({ origin: env.clientOrigins, credentials: true }));

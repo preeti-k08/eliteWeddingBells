@@ -1,8 +1,16 @@
-# Frontend lives in /frontend. (The backend is deployed separately: see README.md.)
+# Frontend lives in /frontend. The backend is deployed separately on Render.
 [build]
   base = "frontend"
   command = "npm run build"
   publish = "dist"
+
+# Send /api calls to the backend. The browser then sees one site, so the login cookie is first-party
+# and is not blocked (important on iPhone/Safari). Must come before the catch-all below.
+[[redirects]]
+  from = "/api/*"
+  to = "https://eliteweddingbells-backend.onrender.com/api/:splat"
+  status = 200
+  force = true
 
 # React Router: make direct links like /about or /dashboard work on refresh.
 [[redirects]]

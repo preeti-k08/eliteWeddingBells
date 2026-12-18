@@ -24,7 +24,7 @@ export default function Login() {
     setFailed('');
     if (!form.check()) return;
     try {
-      const u = await login(v);
+      const u = await login({ ...v, identifier: v.identifier.trim() });
       if (u.emailVerified) navigate(ROUTES.dashboard);
       else navigate(ROUTES.verifyEmail, { state: { send: true } });
     } catch (err) {

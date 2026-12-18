@@ -1,4 +1,19 @@
+# dependencies and build output
 node_modules
 dist
-.env*
+
+# secrets: keep the *.example files, ignore real ones
+.env
+.env.*
+!.env.example
+
+# uploaded profile photos stay on the server
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# design reference files
 reference-assets
+
+# OS / editor
+.DS_Store
+Thumbs.db

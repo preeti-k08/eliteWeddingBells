@@ -1,4 +1,6 @@
+# Frontend lives in /frontend. (The backend is deployed separately: see README.md.)
 [build]
+  base = "frontend"
   command = "npm run build"
   publish = "dist"
 

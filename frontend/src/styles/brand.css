@@ -384,7 +384,7 @@ body .step-number { color: var(--gold-dark); font-weight: 700; }
 .plans-note { display: flex; gap: 12px; align-items: flex-start; max-width: 880px; margin: 0 auto 36px; padding: 14px 18px; border-radius: 10px; background: #F6EAFC; border: 1px solid #E3CFF0; color: #5A4A6B; font-size: 15.5px; }
 .plans-note svg { color: var(--gold-dark); flex-shrink: 0; margin-top: 2px; }
 .plans-note p { margin: 0; line-height: 1.5; }
-.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; max-width: 1100px; margin: 0 auto; }
+.plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; max-width: 1280px; margin: 0 auto; }
 .plan-card { position: relative; display: flex; flex-direction: column; padding: 36px 30px 30px; background: #fff; border: 1px solid #E3CFF0; border-top: 4px solid var(--gold); border-radius: 12px; box-shadow: 0 10px 28px rgba(91, 31, 134, .09); transition: transform .2s, box-shadow .2s; }
 .plan-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(91, 31, 134, .16); }
 .plan-card h2 { font-size: 34px; margin: 0; }
@@ -406,6 +406,7 @@ body .step-number { color: var(--gold-dark); font-weight: 700; }
 .plan-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); display: inline-flex; gap: 6px; align-items: center; padding: 6px 16px; border-radius: 999px; background: var(--gold-grad); color: #2A0847; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
 .plan-current { background: #1D7A45; color: #fff; }
 .plan-active { outline: 3px solid var(--primary); outline-offset: 3px; }
+@media (max-width: 1180px) and (min-width: 961px) { .plans-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
 @media (max-width: 960px) { .plans-grid { grid-template-columns: 1fr; max-width: 460px; } .plan-popular { transform: none; } }
 .plans-grid .plan-price { font-size: 46px !important; line-height: 1 !important; color: var(--plum); }
 .plans-grid .plan-popular .plan-price { color: #fff !important; }

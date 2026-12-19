@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Instagram } from 'lucide-react';
+import { ArrowRight, Facebook, Instagram } from 'lucide-react';
 import Logo from '../ui/Logo';
 import ContactLines from '../ui/ContactLines';
 import { ROUTES } from '../../constants/routes';
@@ -40,6 +40,10 @@ export default function Footer() {
             <ContactLines className="contact-lines-footer" />
             <a className="footer-insta" href={BRAND.instagram.url} target="_blank" rel="noreferrer">
               <Instagram size={20} aria-hidden="true" /> {BRAND.instagram.handle}
+            </a>
+            <br />
+            <a className="footer-insta" href={BRAND.facebook.url} target="_blank" rel="noreferrer">
+              <Facebook size={20} aria-hidden="true" /> {BRAND.facebook.label}
             </a>
             <br />
             <Link to={ROUTES.about} className="footer-more">About us <ArrowRight size={14} /></Link>
